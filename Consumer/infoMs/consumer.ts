@@ -24,7 +24,8 @@ export class Consumer {
 
   private async assertQueue (queueName: string): Promise<void> {
     this.queue = await this.channel?.assertQueue(queueName, {
-      durable: true
+      durable: true ,
+      arguments : { 'x-dead-letter-exchange' : rabbitMQ.deadLetterExchangeName , 'x-dead-letter-routing-key' : rabbitMQ.deadLetterExchangeRoutingKey , 'x-message-ttl' : 10000 }
     })
   }
 
@@ -45,7 +46,7 @@ export class Consumer {
     await this.bindQueue(queueName, bindingKey)
 
     console.log('Starting consumer...')
-    await this.channel!.consume(queueName, (msg) => this.onSuccessConsume(msg), { noAck: false })
+    await this.channel!.consume(queueName, (msg) => this.onSuccessConsume(msg))
   }
 
   private async onSuccessConsume (msg: ConsumeMessage | null): Promise<void> {
@@ -56,6 +57,6 @@ export class Consumer {
 
     const text = msg.content.toString() // buffer -> string
     console.log(JSON.parse(text))
-    this.channel!.ack(msg)
+    this.channel!.reject(msg, false)
   }
 }

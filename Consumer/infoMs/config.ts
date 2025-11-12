@@ -8,8 +8,8 @@ export enum rabbitMQ  {
     queueNameInfo = "infoQueue",
     bindingKeyInfo = "info",
     /**
-     * for infoMS
+     * for DeadLetterMs
      */
-    queueNameWarning = "warningQueue",
-    bindingKeyWarning = "warning"
+    deadLetterExchangeName = "dead_letter_exchange",
+    deadLetterExchangeRoutingKey = "dead_letter_routing_key"
 };
