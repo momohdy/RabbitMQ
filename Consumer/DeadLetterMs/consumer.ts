@@ -36,14 +36,15 @@ export class Consumer {
     )
   }
 
-  public async startingDeadLetterMS (): Promise<void> {
+  public async startingDeadLetterMS (prefetchCount : number = 1): Promise<void> {
     if (!this.channel) {
       await this.createChannel()
     }
     await this.assertExchange()
     await this.assertQueue(rabbitMQ.queueName)
     await this.bindQueue(rabbitMQ.queueName, rabbitMQ.routingKey)
-
+    // set consumer prefetch to 1
+    await this.setPrefetch(prefetchCount)
     console.log('Starting Dead Letter...')
     this.channel!.consume(rabbitMQ.queueName, this.onSuccessConsume.bind(this))
   }
@@ -56,6 +57,12 @@ export class Consumer {
 
     const text = msg.content.toString() // buffer -> string
     console.log(JSON.parse(text))
-    this.channel!.ack(msg)
+    // simulate long processing
+    await new Promise(r => setTimeout(r, 2000));
+    this.channel!.reject(msg, true)
+  }
+
+  private async setPrefetch (count: number): Promise<void> {
+    await this.channel!.prefetch(count)
   }
 }

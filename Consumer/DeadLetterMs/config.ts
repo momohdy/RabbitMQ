@@ -3,5 +3,6 @@ export enum rabbitMQ  {
     exchangeName = 'dead_letter_exchange',
     exchangeType = 'direct',
     queueName = 'dead_letter_queue',
-    routingKey = 'dead_letter_routing_key'
+    routingKey = 'dead_letter_routing_key',
+    prefetchCount = 1
 };
