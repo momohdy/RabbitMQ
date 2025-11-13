@@ -11,5 +11,10 @@ export enum rabbitMQ  {
      * for DeadLetterMs
      */
     deadLetterExchangeName = "dead_letter_exchange",
-    deadLetterExchangeRoutingKey = "dead_letter_routing_key"
+    deadLetterExchangeRoutingKey = "dead_letter_routing_key",
+    /**
+     * for queue capacity
+     */
+    infoConsumerMaxLength = 3,
+    infoConsumerOverflow = "reject-publish"
 };

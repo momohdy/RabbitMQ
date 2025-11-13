@@ -25,7 +25,12 @@ export class Consumer {
   private async assertQueue (queueName: string): Promise<void> {
     this.queue = await this.channel?.assertQueue(queueName, {
       durable: true ,
-      arguments : { 'x-dead-letter-exchange' : rabbitMQ.deadLetterExchangeName , 'x-dead-letter-routing-key' : rabbitMQ.deadLetterExchangeRoutingKey , 'x-message-ttl' : 10000 }
+      arguments : {
+        'x-dead-letter-exchange' : rabbitMQ.deadLetterExchangeName ,
+        'x-dead-letter-routing-key' : rabbitMQ.deadLetterExchangeRoutingKey ,
+        'x-max-length' : rabbitMQ.infoConsumerMaxLength ,
+        'x-overflow' : rabbitMQ.infoConsumerOverflow
+      }
     })
   }
 
@@ -57,6 +62,6 @@ export class Consumer {
 
     const text = msg.content.toString() // buffer -> string
     console.log(JSON.parse(text))
-    this.channel!.reject(msg, false)
+    this.channel!.ack(msg)
   }
 }
